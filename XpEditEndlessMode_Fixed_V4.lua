@@ -388,7 +388,7 @@ local function applyXP(xp)
     currentRank = cur.rank
     local cards = syncRankUI(xp, cur, nxt)
     syncSlots(cur.rank)
-    return string.format("R%d %s | Next: %s\nS6:%s S7:%s | %s",
+    return string.format("Edited",
         cur.rank, cur.name, nxt and formatComma(nxt.xp) or "MAX",
         cur.rank >= RANK_CONFIG.SLOT6_UNLOCK_RANK and "ON" or "OFF",
         cur.rank >= RANK_CONFIG.SLOT7_UNLOCK_RANK and "ON" or "OFF", cards)
@@ -430,7 +430,7 @@ local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, -28, 1, 0)
 title.Position = UDim2.fromOffset(8, 0)
 title.BackgroundTransparency = 1
-title.Text = "XP / Rank Visual Preview"
+title.Text = "EDIT ENDLESS RANK XP"
 title.TextColor3 = Color3.new(1, 1, 1)
 title.TextSize = 12
 title.Font = Enum.Font.GothamBold
@@ -561,7 +561,7 @@ resetBtn.Activated:Connect(function()
     inputError = nil
     resetVisual()
     yourXpLabel.Text = "Preview XP: —"
-    statusLbl.Text = "Restored original UI"
+    statusLbl.Text = "Restored"
 end)
 local elapsed = 0
 local heartbeat = RunService.Heartbeat:Connect(function(dt)
